@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>华电科工软件开发 · 纯享版问答速记</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+/* ===== 速备文档样式（pandoc -H 注入，一次到位含手机适配） ===== */
+  html { scroll-behavior: smooth; }
+  body {
+    max-width: 900px; margin: 0 auto; padding: 24px 20px 80px;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.9; color: #1f2328; background: #fff;
+    font-size: 16.5px;
+  }
+  h1 { font-size: 1.6em; border-bottom: 3px solid #c8102e; padding-bottom: 10px; line-height: 1.4; }
+  h2 { font-size: 1.32em; margin-top: 2em; border-left: 6px solid #c8102e; padding-left: 10px; }
+  h3 { font-size: 1.12em; margin-top: 1.6em; color: #8c1d2a; }
+  a { color: #0a5396; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  blockquote {
+    background: #fff8dc; border-left: 5px solid #e8b931;
+    margin: 0.8em 0; padding: 10px 16px; border-radius: 6px;
+    color: #443c14;
+  }
+  blockquote p { margin: 0.5em 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.93em; }
+  th { background: #fdecea; }
+  th, td { border: 1px solid #d9a0a0; padding: 7px 10px; text-align: left; }
+  tr:nth-child(even) td { background: #faf7f7; }
+  code { background: #f5f2ed; color: #8c3d00; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #f5f7fa; color: #1f2328; border: 1px solid #e0e4ea; border-radius: 8px; padding: 12px; overflow-x: auto; }
+  pre code { background: none; color: inherit; padding: 0; }
+  hr { border: none; border-top: 1px dashed #c9c9c9; margin: 1.6em 0; }
+  /* ===== 可点击目录 ===== */
+  nav#TOC { background: #f7f4ef; border: 1px solid #e0d8c8; border-radius: 10px; padding: 14px 18px 14px 10px; }
+  nav#TOC::before { content: "📑 目录（点标题直达）"; display: block; font-weight: 700; font-size: 1.1em; padding-bottom: 6px; margin-left: 8px; }
+  nav#TOC ul { list-style: none; padding-left: 14px; margin: 4px 0; }
+  nav#TOC li { margin: 3px 0; }
+  nav#TOC a { display: block; padding: 2px 6px; border-radius: 5px; }
+  nav#TOC a:hover { background: #fdecea; text-decoration: none; }
+  /* ===== 悬浮返回目录按钮 ===== */
+  .back-toc {
+    position: fixed; bottom: 22px; right: 22px; z-index: 999;
+    background: #c8102e; color: #fff; border-radius: 50%;
+    width: 52px; height: 52px; line-height: 52px; text-align: center;
+    font-size: 22px; box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  }
+  .back-toc:hover { background: #a50d24; color: #fff; text-decoration: none; }
+  /* ===== 手机适配 ===== */
+  @media (max-width: 640px) {
+    body { padding: 12px 12px 90px; font-size: 15.5px; }
+    h1 { font-size: 1.35em; }
+    h2 { font-size: 1.18em; padding-left: 8px; border-left-width: 4px; }
+    table { display: block; overflow-x: scroll; white-space: nowrap; font-size: 0.85em; -webkit-overflow-scrolling: touch; }
+    pre { white-space: pre-wrap; word-break: break-all; font-size: 0.85em; }
+    blockquote { padding: 8px 12px; }
+    .back-toc { width: 46px; height: 46px; line-height: 46px; font-size: 19px; bottom: 16px; right: 16px; }
+  }
+
+  /* ===== 文档专属补充 ===== */
+  div.warning { background:#fff3f0; border-left:5px solid #c8102e; border-radius:6px; padding:10px 16px; margin:0.8em 0; }
+  div.warning p { margin:0.5em 0; color:#5a1018; }
+  pre.filelist { background:#fdf6f6; border:1px solid #e8c9c9; color:#5a1018; line-height:1.8; }
+  code { word-break: break-word; }
+  tbody td:first-child { font-weight: 600; }
+  h4 { font-size: 1.02em; margin-top: 1.5em; margin-bottom: .5em; color: #1f2328;
+       background: #f6f7f9; border-left: 4px solid #c8102e; padding: 6px 10px; border-radius: 0 4px 4px 0; }
+
+  </style>
+</head>
+<body>
+<header class="doc-nav">
+  <div class="doc-nav-inner">
+    <a class="doc-nav-back" href="index.html">← 返回目录首页</a>
+    <span class="doc-nav-title">华电科工软件开发 · 纯享版问答速记</span>
+  </div>
+</header>
+
+<header id="title-block-header">
+<h1 class="title">华电科工软件开发 · 纯享版问答速记</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#华电科工-软件开发岗-纯享版问答速记"
+id="toc-华电科工-软件开发岗-纯享版问答速记">华电科工 · 软件开发岗 ·
+纯享版问答速记</a>
+<ul>
+<li><a href="#一开场自我介绍"
+id="toc-一开场自我介绍">一、开场自我介绍</a></li>
+<li><a href="#二为什么来华电科工"
+id="toc-二为什么来华电科工">二、为什么来华电科工</a></li>
+<li><a href="#三业务和行业认知"
+id="toc-三业务和行业认知">三、业务和行业认知</a></li>
+<li><a href="#四简历深挖逐条讲你怎么做的"
+id="toc-四简历深挖逐条讲你怎么做的">四、简历深挖：逐条讲你怎么做的</a></li>
+<li><a href="#五技术答辩" id="toc-五技术答辩">五、技术答辩</a></li>
+<li><a href="#六行为与压力"
+id="toc-六行为与压力">六、行为与压力</a></li>
+<li><a href="#七反问" id="toc-七反问">七、反问</a></li>
+<li><a href="#八上场前扫一眼"
+id="toc-八上场前扫一眼">八、上场前扫一眼</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="华电科工-软件开发岗-纯享版问答速记">华电科工 · 软件开发岗 ·
+纯享版问答速记</h1>
+<blockquote>
+<p>只有问题和答案，答案全是大白话短句。带【填真值】的地方，上场前换成你自己的真实数字。</p>
+<p>背法：<strong>每题只死记第一句和最后一句</strong>，中间用自己的话说出来就行。别逐字背，会说比会背重要。</p>
+<p>⚠
+这场是<strong>华电科工自己组织的面试</strong>（集团统一笔试，各单位自行面试）。别答成”华电集团总部发电”，要答成”科工产业平台、装备+工程+清洁能源”。</p>
+</blockquote>
+<hr />
+<h2 id="一开场自我介绍">一、开场自我介绍</h2>
+<p><strong>Q｜请做个自我介绍。（2 分钟）</strong></p>
+<p>A：各位面试官好，我是李方好，中国农业大学计算机硕士 2027
+届，本科读软件工程。</p>
+<p>我从实习和科研两方面说。</p>
+<p>实习做了两段。</p>
+<p>第一段，2025 年 6 到 9
+月在中青旅科技创新部，做集团经营分析和智慧文旅问答。经营分析那边做问数工具，让业务同事直接用自然语言查数据，可用率从
+76.1% 提到 89.4%；智慧文旅那边做政策问答，回答准确率从 80.4% 提到
+90.2%。</p>
+<p>第二段，2026 年 6 到 9
+月在美团充电宝做后端研发，做设备异常治理和自动巡检：重复异常降
+58%，离线误报降约 21%，46% 的异常能自动闭环，巡检从 2 小时压到 20
+分钟。</p>
+<p>科研做了两段。</p>
+<p>一段是 2025 年 2 到 8
+月在北京市农林科学院参与神农大模型平台，负责智能问答和任务流程相关的开发。</p>
+<p>另一段是冬小麦产量估测模型，融合遥感、气象、土壤数据做预测，精度提升
+10% 到 18%，发了一篇 SCI
+论文，还有一项软件著作权。另外有个开源小项目。</p>
+<p>我长期在北京发展。谢谢。</p>
+<p><strong>Q｜如果只给 30 秒。</strong></p>
+<p>A：我是李方好，中国农业大学计算机硕士 2027
+届。实习两段：中青旅做经营分析问数和文旅政策问答，美团做设备异常治理和自动巡检。科研两段：农科院神农大模型平台，以及冬小麦产量估测模型，发了一篇
+SCI。我长期在北京发展。谢谢。</p>
+<hr />
+<h2 id="二为什么来华电科工">二、为什么来华电科工</h2>
+<p><strong>Q1｜为什么选择华电科工？</strong></p>
+<p>A：我看中的是<strong>能源央企里真正在做技术落地的平台</strong>。</p>
+<p>华电科工是华电集团全资的科工产业平台，1978
+年成立，现在做装备、工程、投资、清洁能源四大板块，业务在国内几十个项目和海外十几个国家跑。</p>
+<p>这两年公司在推”人工智能+“：”科工数建”平台落了几十个项目，“智察”系列数智运维机器人用视觉、超声、红外做设备缺陷识别，AI
+大模型智能输送管控在金昌电厂首次应用。这些都是<strong>要写代码、要解决真实问题</strong>的场景。</p>
+<p>我做的设备异常判定、状态闭环、自动巡检，正好能对上。这种”技术落在设备上、效果能用数字算出来”的地方，我想长期做下去。</p>
+<p><strong>Q2｜你对华电科工了解多少？</strong></p>
+<p>A：三句话。</p>
+<p>第一，身份：1978 年成立，前身是水电部电力机械制造局，2002
+年电力体制改革后划入华电集团，2015 年更名，英文简称
+<strong>CHEC</strong>，是集团科工产业的重要组成部分和发展平台。</p>
+<p>第二，业务：产品、投资、工程”三足鼎立”，四大板块是高端装备及系统工程、环保水务、电站投资建设、清洁能源。氢能是公司的强项，电解槽业务在行业头部。</p>
+<p>第三，战略文化：全面实施”<strong>2345</strong>”发展战略，践行华电奋进文化，目标是做”百年老店”和世界一流科技创新型平台企业；品牌使命是”科技共享发展、创新携手未来”。</p>
+<p><strong>Q3｜华电科工和华电集团是什么关系？这个容易混，你说清楚。</strong></p>
+<p>A：华电集团是发电运营的央企，五大发电集团之一，核心是发电、供电。</p>
+<p>华电科工是集团的全资子公司，做的是<strong>科工产业</strong>：给电站做装备、做工程建设、做环保水务、做清洁能源投资。集团是运营方，科工是技术和工程方。</p>
+<p>举个具体的：集团管电厂运行，科工给电厂做物料输送系统、脱硝工程、智能巡检平台。招聘上也是集团统一笔试，<strong>面试由科工自己组织</strong>。</p>
+<p><strong>Q4｜能接受去项目现场、出差、甚至海外项目吗？</strong></p>
+<p>A：能接受。</p>
+<p>华电科工的项目在甘肃金昌、浙江温岭这些地方，还有印尼、越南，软件不是只坐在办公室写。</p>
+<p>我理解软件开发在这里是<strong>跟着项目走的</strong>：数智运维平台要对接现场设备，智能巡检要调传感器数据，不到现场就不知道数据长什么样、业务卡在哪。</p>
+<p>我愿意去现场跟一段，把需求摸清楚再回来写代码。长期在北京发展，短期服从项目安排。</p>
+<p><strong>Q5｜5 年职业规划？</strong></p>
+<p>A：分三段。</p>
+<p>1 到 2
+年，把开发环境、业务系统、代码规范吃透，能独立负责一个模块，从改 bug
+到能自己设计小功能。</p>
+<p>3 到 5 年，在一个方向上做深，比如设备数据分析或者 AI
+应用落地，能带一个小任务从需求走到上线。</p>
+<p>更远，希望成为<strong>既懂电力业务、又能用技术解决问题</strong>的人。央企的平台够大，够我沉下来积累。</p>
+<p><strong>Q6｜你投了几家？有其他 offer 吗？</strong></p>
+<p>A：有在投，也有几家在流程里，我如实说。</p>
+<p>华电科工是我的优先选择，原因很具体：我做的设备异常治理和自动巡检在这里能直接用上；公司又在推”人工智能+“，AI
+应用有真实场景。</p>
+<p>我希望在这里长期做下去。</p>
+<p><strong>Q7｜老家哪的？能长期留北京吗？</strong></p>
+<p>A：老家河南，本科在河南读，硕士到北京，已经在北京读了三年、实习也在北京。长期留北京是明确的规划，家里支持。</p>
+<hr />
+<h2 id="三业务和行业认知">三、业务和行业认知</h2>
+<p><strong>Q8｜你怎么理解”科工”这个定位？</strong></p>
+<p>A：我的理解是，“科工”就是<strong>用技术和装备服务能源工程</strong>。</p>
+<p>集团发电是运营，科工是给运营提供装备、工程和技术。所以科工的公司定位是科技创新型平台企业，在往技术密集的方向走。</p>
+<p>这也是为什么要搞”2345”战略、要建北京市”源荷协同新型电力装备共性技术平台”、海上风电成果能拿国家科技进步一等奖。</p>
+<p><strong>Q9｜“2345”发展战略你能说说吗？</strong></p>
+<p>A：能。</p>
+<p>“2”是科技创新和资本运营<strong>双擎驱动</strong>。</p>
+<p>“3”是产品、投资、工程<strong>三足鼎立</strong>的产业格局。</p>
+<p>“4”是四个布局：产业基地、开发体系、业务谋划、治理能力。</p>
+<p>“5”是五个平台：科技研发、战新产业、绿色转型、国际业务、深化改革。</p>
+<p>我记的是框架，具体表述以公司口径为准。</p>
+<p><strong>Q10｜公司最近有哪些技术成果，你关注到什么？</strong></p>
+<p>A：我关注到三件。</p>
+<p>第一，“<strong>科工数建</strong>”平台，在甘肃金昌、浙江温岭等几十个项目落地，2026
+年还要融合 BIM、物联网和数字孪生，做工程项目全周期数字化管理。</p>
+<p>第二，“<strong>智察</strong>”系列数智运维机器人：地下热力管网检测机器人用视觉、超声、红外、电磁多源传感，缺陷识别率
+95%
+以上；氢能车间的防爆巡检机器人做气体泄漏和设备异常监测，故障预警效率提升
+40%。</p>
+<p>第三，<strong>AI
+大模型智能输送管控</strong>在金昌电厂首次应用，还有无人值守卸船机在可门电厂重载运行。</p>
+<p>这三条串起来是一条线：<strong>设备数据 → 智能判定 →
+自动控制</strong>，这正是我做过的事。</p>
+<p><strong>Q11｜你怎么看 AI 在电力能源行业的应用？</strong></p>
+<p>A：我看好，而且它比很多行业更适合 AI 落地。</p>
+<p>第一，电力场景规则明确、数据真实，效果好坏能用数字算出来；第二，安全要求高，AI
+做巡检、预警能减少人进高风险区域；第三，集团有”华电智·御能”电力安全生产大模型，科工在推”人工智能+“行动，公司层面是真投。</p>
+<p>我做过 Badcase 分类和回归评测，知道 AI
+上线最难的常常不是模型精度，而是”错了能不能发现、改了能不能验证”。这套方法我能带过来。</p>
+<p><strong>Q12｜你没做过电力业务，怎么上手？</strong></p>
+<p>A：我从两头切入。</p>
+<p>一头是<strong>数据结构</strong>：设备状态、告警、工单、指标口径，这些我在美团和中青旅都处理过，逻辑是通的。</p>
+<p>另一头是<strong>现场</strong>：跟着项目跑，把电力设备的状态流转、巡检规则搞明白。</p>
+<p>我不敢说一上来就懂电力，但我有把陌生业务拆成数据表和状态机的经验，上手会快。</p>
+<p><strong>Q13｜你怎么看这个行业的前景？</strong></p>
+<p>A：能源电力是长周期行业，需求稳定，“双碳”和新型电力系统建设又带来大量技术改造需求。</p>
+<p>华电科工做的氢能、储能、海上风电、数智运维都是增量方向。2025
+年公司新增专利 258 项、发明专利 131
+项，研发投入是实打实的。我愿意在一个还在投入、还在增长的领域里做技术。</p>
+<hr />
+<h2 id="四简历深挖逐条讲你怎么做的">四、简历深挖：逐条讲你怎么做的</h2>
+<blockquote>
+<p>每题按同一骨架答：<strong>触发 → 我怎么定位 → 我怎么做 → 我怎么验证 →
+换成华电科工我怎么处理</strong>。</p>
+</blockquote>
+<p><strong>Q14｜先讲讲美团那段，你到底做了什么？</strong></p>
+<p>A：我在美团充电宝做后端实习，运营侧管的是分散在全国的充电宝设备。</p>
+<p>进去时有三类问题：弱网下心跳超时就判离线，误报多；设备恢复了工单还挂着，没人闭环；巡检靠人工一条条查，成本高。</p>
+<p>我参与的是前两类的规则优化和第三类的工具开发。结果是重复异常下降
+58%、约 46% 异常能自动闭环、单轮巡检从 2 小时压到 20 分钟以内。</p>
+<p>划清边界：规则优化是导师定方向、我做数据分析和验证；巡检工具是我主要开发的。</p>
+<p><strong>Q15｜设备误报你是怎么处理的？</strong></p>
+<p>A：我按五步走。</p>
+<p>先看线上心跳 Trace
+和设备事件日志，发现同一台设备在弱网下状态反复翻转。</p>
+<p>根因是”单次心跳超时就判离线”，弱网丢一个包是常态，旧规则把一次丢包当成设备掉了。</p>
+<p>我选的是”连续失联窗口 + 恢复防抖”：连续 N
+次收不到才判离线，恢复后连续 M
+次正常才判在线。单纯调超时时间两难，所以改判定逻辑。</p>
+<p>阈值是拿历史事件回放定的：把真故障和误报标出来，找一个能分开的分布点。验证做了两层，历史回放只换判定逻辑、其他不变，上线后再灰度分桶确认。</p>
+<p>换成华电科工的巡检机器人，逻辑一样：<strong>先分清是设备真异常还是上报链路丢数据，再降噪报警。</strong></p>
+<p><strong>Q16｜58% 这个数你怎么证明是你的改动带来的？</strong></p>
+<p>A：两层验证。</p>
+<p>第一层历史回放：同一批输入，只换判定逻辑，排除时间因素。</p>
+<p>第二层上线灰度分桶：实验组和对照组对比。</p>
+<p>两层都对上了我才写进简历。</p>
+<p><strong>Q17｜恢复防抖会不会把真故障吞掉？</strong></p>
+<p>A：会，所以防抖只用在”恢复”方向：离线恢复在线要连续确认；在线变离线不做防抖，真故障第一时间报出来。</p>
+<p>高风险设备单独走快速判定，不走通用窗口。</p>
+<p>原则是宁可多报一次让人确认，也不能把真故障压住。这一点在电力场景更要紧。</p>
+<p><strong>Q18｜设备恢复了工单还挂着，你怎么处理的？</strong></p>
+<p>A：我梳理了三条状态链：设备状态事件、异常状态、工单状态，发现缺一个”设备恢复”到”工单关闭”的联动。</p>
+<p>补了三样东西：恢复事件监听、延迟确认、二次状态校验。延迟确认是因为设备可能刚恢复又掉线；二次校验是关单前再查一次当前状态。</p>
+<p>结果约 46% 的异常能自动走到终态。</p>
+<p>剩下 54%
+留给人，三类：状态本身不稳定、需要现场人工确认、跨系统没有写权限。<strong>能自动的是明确可判定的那部分。</strong></p>
+<p><strong>Q19｜DeviceOps 自动巡检工具你怎么设计的？</strong></p>
+<p>A：人工巡检查的其实是几条固定规则：长时间无心跳、状态不一致、异常超期未闭环。我把这些规则变成可执行的巡检任务。</p>
+<p>加了三样工程能力：分片扫描，按设备 ID
+切片并行跑；失败重试，单片失败不影响整轮；结果记录，每次巡检落库，能追溯哪台设备什么时候被判异常。</p>
+<p>单轮从 2 小时到 20 分钟以内，人工量降约 40%。</p>
+<p>规则来源是运营的人工经验，我负责把口头经验转成判定条件，规则本身是他们定的。</p>
+<p><strong>Q20｜讲讲中青旅那段。</strong></p>
+<p>A：中青旅科技创新部做后端和 AI
+应用，两条线：集团经营分析和智慧文旅问答。</p>
+<p>我做的是 Text-to-SQL、RAG 检索、Agent
+工具调用链路优化。核心问题三类：指标理解偏差、知识召回错误、生成结果不可信。</p>
+<p>结果：SQL 可执行率 76.1% 到 89.4%，知识命中率 80.4% 到
+90.2%，端到端正确率 78.6% 到 87.3%。</p>
+<p><strong>Q21｜自然语言问数，你怎么保证生成的 SQL 正确？</strong></p>
+<p>A：我先从线上 Badcase
+入手，把错误分三类：指标误映射、组织和期间解析遗漏、字段幻觉。</p>
+<p>我选了改工程链路：把生成拆成<strong>指标解析 → Query Plan → SQL
+构建</strong>三段，中间加 Metadata 匹配和 AST 校验。</p>
+<p>当时没选微调，原因是表结构会变、一改就要重训，而且微调没法保证 SQL
+一定可执行。</p>
+<p>建了 218 条真实问数的回归集，每次改动跑一遍，可执行率从 76.1% 提到
+89.4%。</p>
+<p>用到华电科工的经营分析或工程报表上，指标换成发电量、工期、成本，问题结构一样。</p>
+<p><strong>Q22｜AST 校验具体校验什么？</strong></p>
+<p>A：三道。</p>
+<p>语法：能不能解析成合法 AST。</p>
+<p>语义边界：表名、字段名是不是真在元数据里，挡字段幻觉。</p>
+<p>危险操作：DDL、没有 WHERE 的全表删除更新，直接拦。</p>
+<p>校验不过不直接抛给用户，回退模板或者澄清追问。</p>
+<p><strong>Q23｜RAG 答错、召回错，你怎么处理的？</strong></p>
+<p>A：线上 Badcase
+有三类：跨景区串召、过期政策被召回、长文档关键条件丢失。</p>
+<p>串召和过期，我在向量检索上加 Metadata Filter，按景区
+ID、生效时间过滤。</p>
+<p>长文档丢失，用父子 Chunk +
+Rerank：子块精准命中，命中后把父块一起取回来，保证条件不被切断。</p>
+<p>326 条真实咨询问题上，Top-5 命中率 80.4% 到 90.2%。</p>
+<p>换成企业制度或电力安全规程问答，加归口部门、生效时间、适用场站这几个
+Metadata，同一套方法。</p>
+<p><strong>Q24｜你怎么知道改完是变好了？</strong></p>
+<p>A：建了一个固定回归集。</p>
+<p>把线上错误分四类：无知识命中、过期政策、Tool
+参数错误、无依据生成。每次改 Retrieval、Prompt 或 Tool Calling
+都跑一遍。</p>
+<p>7 轮迭代每轮只解决一类主要问题，不贪多，这样能看清改动效果。</p>
+<p>端到端正确率 78.6% 到 87.3%，同时看各类 Badcase 分布，确认 A
+类压下去的同时 B 类没涨上来。</p>
+<p><strong>Q25｜神农大模型平台，你做了什么？</strong></p>
+<p>A：农业领域的大模型应用平台，面向知识问答、智慧种植、病虫害分析这些场景。我做后端
+AI 应用三块：检索链路、Agent 编排、异步服务。</p>
+<p>技术栈是 Python、FastAPI、LangGraph、Milvus。</p>
+<p>检索用 jieba 关键词 + Milvus
+向量混合，改善专业术语和长尾词召回；Agent 用 LangGraph
+把步骤拆成独立节点，状态对象维护上下文；服务用 FastAPI +
+asyncio，CapacityLimiter 控制并发。</p>
+<p>划边界：我是参与开发，不是平台负责人。</p>
+<p><strong>Q26｜模型调用并发你怎么控制？为什么用异步？</strong></p>
+<p>A：模型调用和向量检索的耗时都在等 I/O 返回，本地 CPU 闲着，所以是 I/O
+密集。</p>
+<p>同步写法一个请求卡住后面全等；异步写法遇到 await
+就把控制权还给事件循环，一个线程交错服务很多请求，提高的是吞吐。</p>
+<p>Uvicorn 是 ASGI 服务器，Starlette 提供路由和中间件，FastAPI
+在上层加了 Pydantic 校验和自动生成文档。</p>
+<p>并发控制用 anyio 的
+CapacityLimiter，限制同时进模型的请求数，超出的排队——后端要替模型挡住流量。</p>
+<p>如果模型是本地 CPU/GPU 推理，那是 CPU
+密集，异步帮不上忙，要交给线程池或推理服务。</p>
+<p><strong>Q27｜MSTGN 这个科研，一句话讲清楚。</strong></p>
+<p>A：做的是多源数据融合的时空预测，具体对象是冬小麦产量估测。</p>
+<p>方法本身是通用的”空间依赖 +
+时序演化”框架：把地块当图的节点、地理邻近当边，用 GAT
+学空间关系；用带生育期编码的 Transformer
+做时序；融合遥感、气象、土壤三类数据。</p>
+<p>我负责模型研发、数据处理训练流程，训练效率优化约 30%，精度提升 10% 到
+18%。用 Integrated Gradients 做归因，让结果可解释。</p>
+<p>华电科工如果做新能源功率预测、负荷预测，这套多源对齐和时空建模的方法是能搬的。</p>
+<p><strong>Q28｜开源插件那个，简单说说。</strong></p>
+<p>A：DeepSeek Harness 计费插件，主要是做调用计费的统计。</p>
+<p>做成插件而不是改源码，是因为插件低侵入、可插拔，别人升级不受影响。</p>
+<p>这是学习性质的小工具，主要自己用，也放出去看有没有反馈。它证明的是我会发现真实痛点并做成别人能用的工具。</p>
+<hr />
+<h2 id="五技术答辩">五、技术答辩</h2>
+<p><strong>Q29｜你 Java 用到什么程度？</strong></p>
+<p>A：我在课程和自学里用过 Java + SpringBoot 做 RESTful
+API，但实习项目主要用 Python 技术栈。</p>
+<p>Java 我不敢说熟练，岗位如果需要 Java 后端，我需要一段时间熟悉。</p>
+<p>我更熟练的是 Python + FastAPI 这套，有实际项目验证。</p>
+<p><strong>Q30｜asyncio 和 anyio 什么区别？</strong></p>
+<p>A：asyncio 是 Python 官方异步运行时。anyio 是更高层的抽象，底层可以用
+asyncio 或 Trio，提供跨运行时统一 API，CapacityLimiter 就是 anyio
+的。</p>
+<p>FastAPI 基于 Starlette，Starlette 用 anyio
+做异步抽象，顺着这套栈直接用 anyio 组件最自然。</p>
+<p><strong>Q31｜MySQL 索引失效的常见原因？</strong></p>
+<p>A：我按常见的说。</p>
+<p>对字段做了函数运算或隐式类型转换，索引用不上。</p>
+<p>like 以 % 开头，最左前缀失效。</p>
+<p>联合索引不满足最左前缀原则。</p>
+<p>优化器判断全表扫描更快，比如数据量小、回表成本高。</p>
+<p>排查用 EXPLAIN 看执行计划和 type 字段。</p>
+<p><strong>Q32｜事务的 ACID 说一下。</strong></p>
+<p>A：原子性，事务里的操作要么全做要么全不做；一致性，事务前后数据都满足约束；隔离性，并发事务之间互不干扰；持久性，提交后数据落盘，宕机也不丢。</p>
+<p>隔离级别有读未提交、读已提交、可重复读、串行化，InnoDB
+默认可重复读，用 MVCC 和间隙锁解决幻读。</p>
+<p><strong>Q33｜TCP 三次握手为什么不是两次？</strong></p>
+<p>A：两次握手的话，服务端没法确认客户端的接收能力。</p>
+<p>三次握手让双方都确认”我能发、对方能收”。客户端发 SYN，服务端回
+SYN+ACK，客户端再回 ACK。</p>
+<p>如果只有两次，一个滞留的旧连接请求到达服务端，服务端单方面建连接就会浪费资源。</p>
+<p><strong>Q34｜进程和线程区别？</strong></p>
+<p>A：进程是资源分配的基本单位，有独立地址空间；线程是 CPU
+调度的基本单位，共享进程的地址空间和资源。</p>
+<p>线程切换开销小，但共享内存要处理同步问题，比如加锁。</p>
+<p><strong>Q35｜高并发场景你怎么保障系统稳定？</strong></p>
+<p>A：四件事。</p>
+<p>限流：CapacityLimiter 或网关限流，把并发挡在承载范围内。</p>
+<p>缓存：热点数据放缓存，减少数据库压力。</p>
+<p>异步和队列：耗时操作丢到队列，削峰填谷。</p>
+<p>降级兜底：核心链路优先，非核心功能可临时关闭。</p>
+<p>我实际做过的是限流那一层，其他层面了解思路。</p>
+<p><strong>Q36｜微服务你怎么理解？</strong></p>
+<p>A：把一个大系统按业务拆成多个小服务，各自独立开发、部署、扩展。</p>
+<p>好处是边界清楚、能单独扩容；代价是分布式复杂度，要处理服务发现、链路追踪、分布式事务。</p>
+<p>我在实习里做的是模块化，没有独立搭过微服务，这块我实事求是。</p>
+<p><strong>Q37｜你怎么保证代码质量和信息安全？</strong></p>
+<p>A：代码质量三件事：静态检查、单元测试覆盖核心逻辑、Code Review
+看边界条件。</p>
+<p>安全上我做过的是 AST 校验拦危险 SQL；接口层用 Pydantic
+做参数校验，挡非法输入。</p>
+<p>央企对安全要求高，我会按公司的规范走：权限最小化、敏感数据脱敏、操作留日志。</p>
+<p><strong>Q38｜线上紧急故障，你的处理流程？</strong></p>
+<p>A：先止血，再定位，后复盘。</p>
+<p>止血：回滚到上一个稳定版本，或者降级关闭非核心功能，先恢复服务。</p>
+<p>定位：看 Trace
+和日志，找状态翻转或异常调用序列——我在美团就是这么查误报的。</p>
+<p>复盘：写清楚触发原因、影响范围、改进项，把回归用例补进回归集，防止再犯。</p>
+<p><strong>Q39｜如果让你从 0 做一个业务系统，你怎么规划？</strong></p>
+<p>A：五步。</p>
+<p>先定边界：这个系统解决谁的什么问题，哪些做、哪些不做。</p>
+<p>再定数据结构：核心实体、状态流转、指标口径，这一步最要紧，我在中青旅做指标语义治理就是先干这个。</p>
+<p>然后拆模块、定接口，先做主链路跑通。</p>
+<p>上线前建回归集和监控，定义什么叫”对了”。</p>
+<p>上线后灰度、看数据、迭代。</p>
+<p><strong>Q40｜RAG、Agent、Text-to-SQL 你最熟哪个？</strong></p>
+<p>A：Text-to-SQL 最熟，因为有完整的 Badcase 排查和回归验证闭环，从
+76.1% 做到 89.4%。</p>
+<p>RAG 也很熟，做过 Metadata Filter、父子 Chunk、Rerank，命中率 80.4% 到
+90.2%。</p>
+<p>Agent 用 LangGraph
+做过节点编排，理解状态和流程，复杂工具调用的经验相对少。</p>
+<hr />
+<h2 id="六行为与压力">六、行为与压力</h2>
+<p><strong>Q41｜你的优势和短板？</strong></p>
+<p>A：优势两条。</p>
+<p>第一，我能把模糊问题变成可验证的工程方案：先把错误分类，再拆链路，最后用回归集证明效果。</p>
+<p>第二，我有化解”AI
+结果不敢用”的经验，这对央企最重要的是可控、可审计。</p>
+<p>短板一条：电力行业业务我还不熟，需要补；Java
+也没有项目支撑。这两点我不会装。</p>
+<p><strong>Q42｜讲一次你把模糊需求理清的经历。</strong></p>
+<p>A：用中青旅指标治理讲。</p>
+<p>景区、酒店、旅行服务几个业务口，同一个指标名字算法不一样，业务方自己说不清”回款额”指哪个数。</p>
+<p>我先把线上问数和原始口径描述收集起来，把冲突点一条条列出来。</p>
+<p>建了”业务别名 → 标准指标 →
+物理字段”三层映射，多口径的让模型反问澄清，不自己猜。</p>
+<p>沉淀 126 个核心指标、247 组映射。</p>
+<p>收口一句：<strong>技术侧不替业务定口径，只把口径显式化、可维护。</strong></p>
+<p><strong>Q43｜讲一次你的方案被质疑。</strong></p>
+<p>A：用”为什么不用微调”那次讲。</p>
+<p>一开始有人主张微调模型记住表结构，我主张改工程链路。</p>
+<p>我的理由是两条：表结构会变、一改就要重训；微调没法保证 SQL
+可执行。</p>
+<p>我拿 Badcase 分布和回归集数据说话，最后选了工程链路。</p>
+<p>这件事我的经验是：<strong>分歧用数据收口，不靠谁嗓门大。</strong></p>
+<p><strong>Q44｜讲一次时间紧任务重的经历。</strong></p>
+<p>A：美团那次巡检工具，运营侧要求一个季度内上线，但分片、重试、结果记录都要做。</p>
+<p>我的做法是先保主线：第一版只做最核心的巡检规则，把分片和重试做扎实；结果记录和参数配置放第二版。</p>
+<p>每周对一次进度，卡住当天说。</p>
+<p>最后单轮从 2 小时压到 20 分钟以内，按时上线。</p>
+<p><strong>Q45｜和同事意见不一致怎么处理？</strong></p>
+<p>A：先听他把理由讲完，分清是目标不同还是方法不同。</p>
+<p>目标不同就往上对齐，找负责人确认优先级。</p>
+<p>方法不同就拿数据和试点结果说话，小范围试一下，谁的方案效果好就用谁。</p>
+<p>我对事不对人。</p>
+<p><strong>Q46｜你怎么看加班和工作强度？</strong></p>
+<p>A：项目节点紧的时候加班是正常的，我能配合。</p>
+<p>我更在意的是把问题提前发现、把计划排清楚，减少因为返工导致的无效加班。</p>
+<p>我在美团做巡检工具就是为了把人工两小时的活压到 20
+分钟，这类事我做着有动力。</p>
+<p><strong>Q47｜期望薪资？</strong></p>
+<p>A：我了解过央企应届生的薪酬体系，期望在公司统一的职级标准内。</p>
+<p>我更看重的是平台和成长：华电科工的项目多、技术方向新，能让我把 AI
+应用这件事做深。</p>
+<p>具体数字按公司规定来。</p>
+<hr />
+<h2 id="七反问">七、反问</h2>
+<p><strong>Q48｜你还有什么想问我们的？</strong></p>
+<p>A：我准备三个，挑一两个问。</p>
+<p>第一，这个岗位主要参与哪类系统？是工程项目管理系统、数智运维平台，还是
+AI 应用方向？</p>
+<p>第二，新人前半年一般怎么培养？有没有导师或者项目组带？</p>
+<p>第三，团队现在用 Python 多还是 Java
+多？我想提前把对应的技术补上。</p>
+<hr />
+<h2 id="八上场前扫一眼">八、上场前扫一眼</h2>
+<ul>
+<li>时间地点：<strong>12 月 5 日 13:00
+签到</strong>，丰台区汽车博物馆东路 6 号院华电科工大厦 <strong>A 座 4
+层报告厅</strong>；带身份证原件、凭邮件里的出入证进楼。</li>
+<li>单位别答错：<strong>华电科工 =
+华电集团全资的科工产业平台</strong>，1978 年成立，英文
+<strong>CHEC</strong>，四大板块是装备、环保水务、电站投资、清洁能源。</li>
+<li>三个必记：成立 <strong>1978 年</strong>、<strong>“2345”</strong>
+战略、<strong>“科工数建” / “智察”机器人</strong>。</li>
+<li>四个项目数字：美团 <strong>−58% / −21% / 46% /
+2h→20min</strong>；中青旅 <strong>+13.3pp / +9.8pp /
++8.7pp</strong>；神农 <strong>CapacityLimiter 限流</strong>；MSTGN
+<strong>+30% / 10–18%</strong>。</li>
+<li>两句保底：不会就停在不会，接一句”我做的那块是……，上下游是……“；不懂电力业务就说”我从数据结构和现场两头切入”。</li>
+<li>央企口径：稳定、长期、服从项目安排、扎根北京；不说”把这里当跳板”，不说”我图稳定”。</li>
+</ul>
+<a class="back-toc" href="#TOC" title="返回目录">↑</a>
+</body>
+</html>
